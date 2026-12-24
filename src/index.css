@@ -1,10 +1,364 @@
-body {
-  font-family: sans-serif;
-  text-align: center;
-  margin: 40px;
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap');
+
+/* ============ משתנים ============ */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
+:root {
+  --pink: #ff2bd6;
+  --cyan: #00f0ff;
+  --lime: #b6ff3b;
+  --violet: #7b2bff;
+  --orange: #ff8a00;
+  --ink: #07020f;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ============ רקע: אורורה + כוכבים + רשת ============ */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Rubik', system-ui, sans-serif;
+  text-align: center;
+  color: #fff;
+  background: var(--ink);
+  overflow-x: hidden;
+  display: grid;
+  place-items: center;
+  padding: 48px 16px;
+  perspective: 1200px;
+}
+
+/* כתמי אורורה ענקיים שזזים */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 30%, var(--pink) 0, transparent 22%),
+    radial-gradient(circle at 80% 20%, var(--cyan) 0, transparent 20%),
+    radial-gradient(circle at 60% 80%, var(--violet) 0, transparent 25%),
+    radial-gradient(circle at 30% 75%, var(--orange) 0, transparent 18%),
+    radial-gradient(circle at 85% 70%, var(--lime) 0, transparent 14%);
+  filter: blur(80px) saturate(1.6);
+  opacity: 0.75;
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+
+/* רשת סינת'ווייב + גרעיניות */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent 0 calc(100% - 1px), rgba(255, 255, 255, 0.06) 0) 0 0 / 100% 48px,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(255, 255, 255, 0.06) 0) 0 0 / 48px 100%,
+    radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.5px) 0 0 / 140px 140px,
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.5px) 70px 40px / 90px 90px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  animation: grid-drift 30s linear infinite;
+}
+
+/* ============ הכרטיס הראשי: זכוכית הולוגרפית ============ */
+main {
+  position: relative;
+  width: min(720px, 100%);
+  padding: 56px 40px 48px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 40px 120px -20px rgba(123, 43, 255, 0.6),
+    0 0 80px -10px rgba(255, 43, 214, 0.45);
+  animation: float-in 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both, hover-3d 9s ease-in-out 1.2s infinite;
+  transform-style: preserve-3d;
+}
+
+/* מסגרת נאון מסתובבת */
+main::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--angle), var(--pink), var(--cyan), var(--lime), var(--violet), var(--pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 6s linear infinite;
+  filter: drop-shadow(0 0 12px var(--pink));
+}
+
+/* ברק הולוגרפי שחוצה את הכרטיס */
+main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: sheen 5s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+/* ============ כותרת ============ */
+header {
+  margin-bottom: 40px;
+}
+
+header h1 {
+  position: relative;
+  margin: 0;
+  font-family: 'Secular One', 'Rubik', sans-serif;
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--cyan), var(--pink), var(--lime), var(--orange), var(--cyan));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 43, 214, 0.7)) drop-shadow(0 0 40px rgba(0, 240, 255, 0.4));
+  animation: rainbow 6s linear infinite, glitch 4s steps(1) infinite;
+}
+
+header p {
+  display: inline-block;
+  margin: 20px 0 0;
+  padding: 8px 22px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  border: 1px dashed rgba(182, 255, 59, 0.6);
+  border-radius: 999px;
+  background: rgba(182, 255, 59, 0.08);
+  text-shadow: 0 0 10px var(--lime);
+  animation: flicker 3.5s infinite;
+}
+
+/* ============ רשימת חברי הצוות: קלפים מרחפים ============ */
 ul {
   list-style: none;
   padding: 0;
+  margin: 0 0 44px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px;
+}
+
+li {
+  --c: var(--pink);
+  position: relative;
+  padding: 26px 12px 18px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 35%, transparent), rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 10px 30px -10px var(--c), inset 0 0 20px -8px var(--c);
+  cursor: default;
+  transition: transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.3s;
+  animation: pop-in 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) backwards, bob 4s ease-in-out infinite;
+}
+
+/* אווטאר אימוג'י לכל אחד */
+li::before {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff8, transparent 60%), var(--c);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 0 24px var(--c);
+  transition: transform 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+li:nth-child(4n + 1) { --c: var(--pink);   animation-delay: 0.3s, 0s; }
+li:nth-child(4n + 2) { --c: var(--cyan);   animation-delay: 0.45s, -1s; }
+li:nth-child(4n + 3) { --c: var(--lime);   animation-delay: 0.6s, -2s; }
+li:nth-child(4n + 4) { --c: var(--orange); animation-delay: 0.75s, -3s; }
+
+li:nth-child(4n + 1)::before { content: '🚀'; }
+li:nth-child(4n + 2)::before { content: '👾'; }
+li:nth-child(4n + 3)::before { content: '🔥'; }
+li:nth-child(4n + 4)::before { content: '⚡'; }
+
+li:hover {
+  transform: translateY(-14px) rotateX(12deg) rotateY(-12deg) scale(1.08);
+  box-shadow: 0 30px 60px -12px var(--c), 0 0 40px var(--c), inset 0 0 30px -6px var(--c);
+  animation-play-state: paused;
+  z-index: 1;
+}
+
+li:hover::before {
+  transform: rotate(360deg) scale(1.15);
+}
+
+/* ============ כפתור לייק: כפתור-על ============ */
+section button {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 56px;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--ink), var(--ink)) padding-box,
+    conic-gradient(from var(--angle), var(--pink), var(--orange), var(--lime), var(--cyan), var(--violet), var(--pink)) border-box;
+  border: 4px solid transparent;
+  box-shadow: 0 0 30px rgba(255, 43, 214, 0.6), 0 0 80px rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 12px var(--pink);
+  animation: spin 3s linear infinite, heartbeat 1.6s ease-in-out infinite;
+  transition: transform 0.15s;
+}
+
+section button::before {
+  content: '❤️';
+  display: inline-block;
+  margin-inline-end: 12px;
+  animation: heart-wiggle 1.6s ease-in-out infinite;
+}
+
+/* הילה מתפשטת */
+section button::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 3px solid var(--pink);
+  opacity: 0;
+  animation: ripple 1.6s ease-out infinite;
+}
+
+section button:hover {
+  box-shadow: 0 0 50px var(--pink), 0 0 120px var(--cyan), 0 0 200px var(--violet);
+}
+
+section button:active {
+  transform: scale(0.88) rotate(-4deg);
+  animation-play-state: running, paused;
+}
+
+section button:focus-visible {
+  outline: 3px dashed var(--lime);
+  outline-offset: 8px;
+}
+
+::selection {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* ============ אנימציות ============ */
+@keyframes aurora {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(25deg) scale(1.15) translate(5%, -3%); }
+  100% { transform: rotate(-20deg) scale(1.05) translate(-4%, 4%); }
+}
+
+@keyframes grid-drift {
+  to { background-position: 0 480px, 480px 0, 140px 280px, 160px 220px; }
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes sheen {
+  0%, 20% { background-position: 150% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(80px) rotateX(35deg) scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes hover-3d {
+  0%, 100% { transform: rotateX(0deg) rotateY(0deg) translateY(0); }
+  25%      { transform: rotateX(3deg) rotateY(-4deg) translateY(-6px); }
+  75%      { transform: rotateX(-3deg) rotateY(4deg) translateY(4px); }
+}
+
+@keyframes rainbow {
+  to { background-position: 300% 0; }
+}
+
+@keyframes glitch {
+  0%, 92%, 100% { transform: none; }
+  93% { transform: translate(-4px, 2px) skewX(12deg); filter: drop-shadow(-6px 0 var(--cyan)) drop-shadow(6px 0 var(--pink)); }
+  95% { transform: translate(5px, -2px) skewX(-10deg); filter: drop-shadow(6px 0 var(--lime)) drop-shadow(-6px 0 var(--pink)); }
+  97% { transform: translate(-2px, 0) scaleY(1.08); }
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.35; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(40px) scale(0.4) rotate(-12deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+
+@keyframes heartbeat {
+  0%, 40%, 100% { scale: 1; }
+  10%, 30%      { scale: 1.06; }
+  20%           { scale: 0.98; }
+}
+
+@keyframes heart-wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  15%      { transform: rotate(-15deg) scale(1.3); }
+  30%      { transform: rotate(10deg) scale(1.1); }
+}
+
+@keyframes ripple {
+  from { opacity: 0.9; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.35, 1.8); }
+}
+
+/* כבוד למי שלא רוצה תנועה */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  main { padding: 40px 20px 36px; border-radius: 28px; }
+  section button { padding: 18px 36px; font-size: 1.3rem; }
 }
