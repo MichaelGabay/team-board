@@ -1,7 +1,7 @@
 // כאן מוסיפים import
-import Header from './Header'
-import MemberList from './MemberList'
-import LikeButton from './LikeButton'
+import Header from "./Header"
+import MemberList from "./MembersList"
+import LikeButton from "./LikeButton"
 
 function App() {
   return (
@@ -15,5 +15,3 @@ function App() {
 }
 
 export default App
-
-
