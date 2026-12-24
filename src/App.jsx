@@ -1,15 +1,19 @@
 // כאן מוסיפים import
-import MemberList from './MembersList'
 import Header from './Header'
+import MemberList from './MemberList'
+import LikeButton from './LikeButton'
 
 function App() {
   return (
     <main dir="rtl">
-       <Header />
+      {/* כאן מוסיפים קומפוננטות */}
+      <Header />
       <MemberList />
-       </main>
+      <LikeButton />
+    </main>
   )
 }
 
 export default App
+
 
