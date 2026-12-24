@@ -1,7 +1,13 @@
 // כאן מוסיפים import
+import MemberList from './MembersList'
 
 function App() {
-  return <main dir="rtl">{/* כאן מוסיפים קומפוננטות */}</main>
+  return (
+    <main dir="rtl">
+      <MemberList />
+    </main>
+  )
 }
 
 export default App
+
